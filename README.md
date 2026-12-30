@@ -2,6 +2,8 @@
 
 **Gather your Citystate Metropolis mod buttons into one movable toolbar.**
 
+This mod was built in the same style as [Square UI](https://steamcommunity.com/sharedfiles/filedetails/?id=3861386432), but you don't need it anymore since Square UI now has a built-in mod bar.
+
 <img width="1920" height="1080" alt="Unified Mod Bar" src="https://github.com/user-attachments/assets/d5979c99-e6a6-43ec-aaba-9033041eb7a0" />
 
 Choose between a horizontal or vertical bar, select which icons to show, reorder the toolbar, and adjust its size, spacing, and background. You can also hide original on-screen buttons or capture a missing icon directly from the game.
