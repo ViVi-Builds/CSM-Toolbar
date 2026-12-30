@@ -1,6 +1,7 @@
 # Unified Mod Bar
 
 **Gather your Citystate Metropolis mod buttons into one movable toolbar.**
+<img width="1920" height="1080" alt="Unified Mod Bar" src="https://github.com/user-attachments/assets/d5979c99-e6a6-43ec-aaba-9033041eb7a0" />
 
 Choose between a horizontal or vertical bar, select which icons to show, reorder the toolbar, and adjust its size, spacing, and background. You can also hide original on-screen buttons or capture a missing icon directly from the game.
 
@@ -21,22 +22,10 @@ Choose between a horizontal or vertical bar, select which icons to show, reorder
 3. Double-click `build.bat`.
 4. Wait for `BUILD COMPLETE` to appear.
 5. Copy the `Unified Mod Bar` folder from inside `Build` to the game's Mods folder:
-
 ```text
 %USERPROFILE%\AppData\LocalLow\Andy Sztark\Citystate Metropolis\Mods
 ```
-
-You can open the Mods folder directly:
-
-1. Press `Win + R`.
-2. Paste:
-
-```text
-%USERPROFILE%\AppData\LocalLow\Andy Sztark\Citystate Metropolis\Mods
-```
-
-3. Press `Enter`.
-4. Start the game and enable **Unified Mod Bar** in the mod menu.
+6. Start the game and enable **Unified Mod Bar** in the mod menu.
 
 ## Configuration
 
