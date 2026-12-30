@@ -214,9 +214,8 @@ namespace UnifiedModBarMod
             }
 
             float f = canvas.scaleFactor > 0 ? canvas.scaleFactor : 1f;
-            s.x = Mathf.Clamp(s.x, 0, Mathf.Max(0, Screen.width / f - width));
-            s.y = Mathf.Clamp(s.y, 0, Mathf.Max(0, Screen.height / f - height));
             Place(panel, s.x, s.y, width, height);
+            KeepOnScreen();
 
             // Yellow grip is always visible (even when locked), split into drag dots + options cog
             float gripW = s.vertical ? Mathf.Max(Grip, width - 2 * Pad) : Grip;
@@ -397,13 +396,30 @@ namespace UnifiedModBarMod
             r.sizeDelta = new Vector2(w, h);
         }
 
+        // Fits the bar to the current screen without touching the saved position,
+        // so a temporarily smaller screen (loading, window resize) can't overwrite it.
+        void KeepOnScreen()
+        {
+            if (panel == null) return;
+            Settings s = UnifiedModBar.Instance.settings;
+            float f = canvas.scaleFactor > 0 ? canvas.scaleFactor : 1f;
+            float x = Mathf.Clamp(s.x, 0, Mathf.Max(0, Screen.width / f - panel.sizeDelta.x));
+            float y = Mathf.Clamp(s.y, 0, Mathf.Max(0, Screen.height / f - panel.sizeDelta.y));
+            panel.anchoredPosition = new Vector2(x, -y);
+        }
+
+        // Unity calls this when the resolution or UI scale changes
+        void OnRectTransformDimensionsChange() => KeepOnScreen();
+
         public void Move(Vector2 delta)
         {
             Settings s = UnifiedModBar.Instance.settings;
             float f = canvas.scaleFactor > 0 ? canvas.scaleFactor : 1f;
-            s.x = Mathf.Clamp(s.x + delta.x / f, 0, Mathf.Max(0, Screen.width / f - panel.sizeDelta.x));
-            s.y = Mathf.Clamp(s.y - delta.y / f, 0, Mathf.Max(0, Screen.height / f - panel.sizeDelta.y));
+            Vector2 from = panel.anchoredPosition; // start from where the bar is shown
+            s.x = Mathf.Clamp(from.x + delta.x / f, 0, Mathf.Max(0, Screen.width / f - panel.sizeDelta.x));
+            s.y = Mathf.Clamp(-from.y - delta.y / f, 0, Mathf.Max(0, Screen.height / f - panel.sizeDelta.y));
             panel.anchoredPosition = new Vector2(s.x, -s.y);
+            QueueSave(); // saved even if a rebuild interrupts the drag
         }
     }
 

@@ -1,6 +1,6 @@
 # Unified Mod Bar
+
 **Gather your Citystate Metropolis mod buttons into one movable toolbar.**
-<img width="1920" height="1080" alt="Unified Mod Bar" src="https://github.com/user-attachments/assets/a8ea9684-7de7-45b3-b0ef-ba0ce83ea762" />
 
 Choose between a horizontal or vertical bar, select which icons to show, reorder the toolbar, and adjust its size, spacing, and background. You can also hide original on-screen buttons or capture a missing icon directly from the game.
 

@@ -23,6 +23,7 @@ namespace UnifiedModBarMod
         {
             Instance = this;
             settings = SGModSettings.Load<Settings>(this);
+            Log("Loaded bar position: " + settings.x + ", " + settings.y);
             // Installed before any scene, so every mod button made later passes through here.
             Patch("AddToolButton", nameof(ToolButtonPostfix));
             Patch("AddMenuButton", nameof(MenuButtonPostfix));
@@ -61,7 +62,7 @@ namespace UnifiedModBarMod
             entries.RemoveAll(e => e.key == key);
             var entry = new Entry { key = key, mod = mod, label = label, target = target, button = target.GetComponent<Button>(), sprite = sprite };
             entries.Add(entry);
-            bar?.RequestRebuild(); // notify bar without triggering a disk save
+            if (bar != null) bar.RequestRebuild(); // notify bar without triggering a disk save
             return entry;
         }
 
@@ -87,7 +88,7 @@ namespace UnifiedModBarMod
             if (watched.Add(target)) Harmony.Patch(target, postfix: new HarmonyMethod(typeof(UnifiedModBar), nameof(StateChanged)));
         }
 
-        static void StateChanged() => Instance.bar?.UpdateLights();
+        static void StateChanged() { if (Instance.bar != null) Instance.bar.UpdateLights(); }
 
         // Surface Painter draws its icon with OnGUI, so there is no button to copy: call the mod itself.
         void HookSurfacePainter(Assembly a)
@@ -325,7 +326,7 @@ namespace UnifiedModBarMod
 
         public void OpenOptions()
         {
-            bar?.Discover(); // picks up buttons created after the first minute
+            if (bar != null) bar.Discover(); // picks up buttons created after the first minute
             options?.Open();
         }
         public void Save() => SGModSettings.Save(this, settings);
